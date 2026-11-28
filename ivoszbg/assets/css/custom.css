@@ -2,7 +2,23 @@
     --main-width: 1024px; /* Override the main width */
 }
 
-/* Status tags */
+/* Upstream patch tracker */
+
+.patches-status {
+    font-family: var(--font-mono);
+    font-size: small;
+    color: var(--content-secondary);
+}
+
+.patches-list h2 {
+    font-size: var(--hx-font-size);
+}
+
+.patches-more {
+    font-family: var(--font-mono);
+    font-size: small;
+    margin-left: 120px;
+}
 
 .patch-chip {
     display: inline-block;
@@ -29,6 +45,7 @@
 }
 
 .patch-mainline::before { background: #3fa45b; }
+.patch-next::before { background: #d39a2c; }
 
 /* Achievements page */
 
@@ -104,4 +121,14 @@
         grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
     }
+}
+
+@media screen and (max-width: 640px) {
+    .patches-more {
+        margin-left: 0;
+    }
+}
+
+.repo-stats {
+    color: var(--content-secondary);
 }

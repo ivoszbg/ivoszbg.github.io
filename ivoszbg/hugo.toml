@@ -28,6 +28,13 @@ paginationSize = 100
 listSummaries = true
 listDateFormat = '2 Jan 2006'
 
+# Live tracker of merged upstream Linux patches (assets/js/patches.js)
+[params.patches]
+homeTitle = 'Upstream Linux'
+homeLimit = 8
+githubUser = 'ivoszbg'       # mainline commits are looked up by GitHub account
+authorName = 'Ivaylo Ivanov' # linux-next commits are looked up by author name
+
 # Breadcrumbs
 [params.breadcrumbs]
 enabled = true
@@ -51,6 +58,10 @@ url = "/"
 [[params.menu]]
 name = "blogs"
 url = "/blog"
+
+[[params.menu]]
+name = "patches"
+url = "/patches"
 
 [[params.menu]]
 name = "achievements"

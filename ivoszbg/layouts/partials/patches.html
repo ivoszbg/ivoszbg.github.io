@@ -1,0 +1,17 @@
+{{- /* Live upstream patch tracker, filled in by assets/js/patches.js.
+       Takes a dict with "limit": how many rows to show, 0 for everything. */ -}}
+{{- with site.Params.patches }}
+{{- $fallback := printf "https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/log/?qt=author&q=%s" (urlquery .authorName) }}
+<div id="patches"
+    data-limit="{{ $.limit }}"
+    data-github-user="{{ .githubUser }}"
+    data-author-name="{{ .authorName }}"
+    data-fallback="{{ $fallback }}">
+    <p class="patches-status">Asking the kernel git mirrors…</p>
+    <div class="patches-list"></div>
+    <noscript><p>This list is loaded live and needs JavaScript. <a href="{{ $fallback }}">The same list on git.kernel.org</a>.</p></noscript>
+</div>
+{{- with resources.Get "js/patches.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}
+{{- end }}

@@ -1,0 +1,17 @@
+{{ define "main" }}
+
+{{ partial "breadcrumbs.html" . }}
+
+<article>
+    <header class="single-intro-container">
+        <h1 class="single-title">{{ .Title }}</h1>
+    </header>
+
+    <div class="single-content">
+        {{ .Content }}
+    </div>
+
+    {{ partial "patches.html" (dict "limit" 0) }}
+</article>
+
+{{ end }}
