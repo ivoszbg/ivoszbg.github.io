@@ -1,1 +1,3 @@
-ivoszbg/public/*
+ivoszbg/public/
+ivoszbg/resources/_gen/
+ivoszbg/.hugo_build.lock

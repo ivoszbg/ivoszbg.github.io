@@ -1,8 +1,7 @@
 +++
 title = 'Adventures with the Volla Phone Quintus - part 1'
 date = 2025-04-05T11:27:50+03:00
-ShowToc = "true"
-type = "post"
+toc = true
 +++
 
 ### Initial efforts
@@ -40,31 +39,31 @@ I began testing if uniLoader boots by setting some bits in the wdt to see if it 
 To obtain such, the phone needs to be disassembled.
 
 {{< twocolumn 
-    "![alt](/images/quintus-part1/20250404_174653.jpg)" 
-    "![alt](/images/quintus-part1/20250404_175713.jpg)" >}}
+    "![Volla Phone Quintus with the back cover removed](/images/quintus-part1/20250404_174653.jpg)" 
+    "![Volla Phone Quintus motherboard and battery after removing the shields](/images/quintus-part1/20250404_175713.jpg)" >}}
 
 The RX and TX pins are exposed on the left side of the motherboard. The pins are pretty small, but for debugging wiring up TX is enough.
 
 {{< twocolumn 
-    "![alt](/images/quintus-part1/20250404_175721.jpg)" 
-    "![alt](/images/quintus-part1/20250404_182146.jpg)" >}}
+    "![Close-up of the Quintus motherboard around the cameras](/images/quintus-part1/20250404_175721.jpg)" 
+    "![Wire soldered to the UART TX pad on the Quintus motherboard](/images/quintus-part1/20250404_182146.jpg)" >}}
 
 So, after connecting TX from the phone to the RX of my adapter and wiring up GND, I can fire up picocom to get serial logs with this command:
 ```
 sudo picocom -b 921600 /dev/ttyUSB0
 ```
 
-![alt](/images/quintus-part1/bootloader-logs.png#center)
+![Bootloader logs from the Quintus over UART](/images/quintus-part1/bootloader-logs.png#center)
 
 ### Bringing up u-boot
 
 In order to get a more verbose second stage bootloader, I started working on u-boot. A friend of mine [had gotten it to work](https://github.com/MT6878-Mainline/u-boot) on his Dimensity 7300 device, which seemed similar enough, so I forked his repo and changed a few MMIO addresses, according to what Quintus has.
 
-![alt](/images/quintus-part1/u-boot-expection.png#center)
+![U-Boot on the Quintus hitting a synchronous abort](/images/quintus-part1/u-boot-expection.png#center)
 
 It was relatively simple. The hardest part was figuring out a rather hilarious memory issue, and that took 5 minutes.
 
-![alt](/images/quintus-part1/u-boot-memory.png#center)
+![U-Boot reporting DRAM: 1 GiB (effective 0 Bytes) on the Quintus](/images/quintus-part1/u-boot-memory.png#center)
 
 ### What about Mainline Linux?
 
@@ -128,7 +127,7 @@ I cloned linux-next, wrote a simple device tree that has nodes for uart, cpus vi
 ```
 Since the previous bootloader loads the ramdisk at 0x51100000, I made a FIT image containing the new kernel and dt. After packaging it all into a boot.img and flashing it with mtkclient, it 'just works'.
 
-![alt](/images/quintus-part1/mainline-booting.png#center)
+![Mainline Linux boot log from the Quintus](/images/quintus-part1/mainline-booting.png#center)
 
 ### Conclusion
 

@@ -1,9 +1,8 @@
 <div style="display: flex; justify-content: space-between; align-items: center;">
     <div style="flex: 1; padding-right: 10px;">
-        {{ .Get 0 | markdownify }}
+        {{ .Page.RenderString (.Get 0) }}
     </div>
     <div style="flex: 1;">
-        {{ .Get 1 | markdownify }}
+        {{ .Page.RenderString (.Get 1) }}
     </div>
 </div>
-

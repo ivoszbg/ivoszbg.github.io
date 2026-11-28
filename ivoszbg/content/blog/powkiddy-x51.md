@@ -1,8 +1,7 @@
 +++
 title = 'Bringing Mainline Linux to life on ATM7051 handhelds'
 date = 2024-10-02T18:48:50+03:00
-ShowToc = "true"
-type = "post"
+toc = true
 +++
 ### A bit of history
 
@@ -45,7 +44,7 @@ It took quite a bit of work, but I managed to get the following peripherals work
 
 And **BOOM!** Arch Linux initramfs with 4 fancy penguins on my handheld:
 
-![alt](/images/bringing-mainline-linux-to-life-on-atm7051-handhelds-v0-rp5vjhpag0ld1.webp#center)
+![Powkiddy X51 with its shell open, showing four penguins and mainline Linux boot logs on the display](/images/bringing-mainline-linux-to-life-on-atm7051-handhelds-v0-rp5vjhpag0ld1.webp#center)
 
 ### Remaining issues
 
@@ -61,7 +60,7 @@ I also [tried compiling and booting the 3.4 kernel](https://imgur.com/BPyupV1), 
 
 This device doesn't seem to have bootloader signing, hence why I've also started working on upstream U-Boot. Currently it's booting with working UART, which is capable of booting Linux via Kermit:
 
-![alt](/images/atm7051_u-boot.png#center)
+![Serial console log of U-Boot 2024.10-rc2 starting on ATM7051](/images/atm7051_u-boot.png#center)
 
 This will be useful if we ever get to fully replacing the outdated stock U-Boot.
 

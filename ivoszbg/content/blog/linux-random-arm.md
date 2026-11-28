@@ -1,8 +1,7 @@
 +++
 title = 'First steps of mainlining a random ARM64 phone'
 date = 2025-09-25T11:27:50+03:00
-ShowToc = "true"
-type = "post"
+toc = true
 +++
 
 Android devices (the older, the worse) typically ship with outdated Linux kernels (usually up to 4 years old). As these are meant to be used with an Android environment, there are lots of HALs and blobs that cannot work outside it, rendering a lot of the deivce peripherals useless - unless you use Hybris, but that's not ideal. This leaves us with only one rational choice - getting the mainline Linux kernel to work.
@@ -95,7 +94,7 @@ Adding support for our new Exynos SoC was as simple as:
 And we're in!
 
 {{< twocolumn 
-    "![alt](/images/s7/barebox.jpg)" 
+    "![Galaxy S7 showing barebox output over the Samsung boot splash](/images/s7/barebox.jpg)" 
      >}}
 
 #### Mainline Linux
@@ -145,7 +144,7 @@ To boot mainline Linux, you're required to have a defined memory range, interrup
 
 From where on, using a cable with a 619k resistor between ID and GND, we get UART logs from PostmarketOS initramfs. Buuuut... something is odd...
 
-![alt](/images/s7/tlbs.jpg)
+![UART log full of TLB conflict aborts](/images/s7/tlbs.jpg)
 
 As it turns out, the Exynos 8890, being the first Samsung SoC with custom Mongoose cores, has a very specific errata with them, where memory accesses to certain virtual addresses can trigger a TLB conflict abort. Disabling them and only using the Cortex-A53 cores works fine temporarily.
 
@@ -425,7 +424,7 @@ The next step was escaping the initramfs shell. As the S7 has an SD card slot, w
 
 After which the rootfs from SD card boots and GNOME loads up:
 {{< twocolumn 
-    "![alt](/images/s7/gnome.jpg)" 
+    "![Galaxy S7 at the GNOME login screen](/images/s7/gnome.jpg)" 
      >}}
 
 The touchscreen IC is similar to S6SY761, but different in terms of I2C messages and function registers/bits, for which a new driver was needed:
@@ -482,8 +481,8 @@ GPU was straightforward, as the Mali T880 is supported by panfrost, so only this
 
 ..for a graphics accelerated gnome on S7, with Linux 6.17
 {{< twocolumn 
-    "![alt](/images/s7/gpu1.jpg)" 
-    "![alt](/images/s7/gpu2.jpg)" >}}
+    "![Galaxy S7 running GNOME with the system details and a browser window open](/images/s7/gpu1.jpg)" 
+    "![Galaxy S7 running GNOME, seen from the side](/images/s7/gpu2.jpg)" >}}
 ### Useful Links
 
 (Note: I am **in no way responsible** for any damage you do to your device by trying to replicate what I've done. If you want to experiment with flashing directly to your device, proceed at your own risk.)
