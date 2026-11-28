@@ -1,0 +1,67 @@
+{{- /* The achievements page: one entry per folder in content/portfolio.
+       Photos and videos dropped into an entry's folder show up on their own. */ -}}
+{{ define "main" }}
+
+{{ partial "breadcrumbs.html" . }}
+
+<article>
+    <div class="single-content">
+        {{ .Content }}
+
+        {{ range $group := .Params.groups }}
+        <h1 id="{{ $group.name | anchorize }}">{{ $group.heading | default $group.name }}</h1>
+        {{ with $group.intro }}<p>{{ . | markdownify }}</p>{{ end }}
+
+        {{ range where $.RegularPages.ByWeight "Params.group" $group.name }}
+        <section class="work-entry">
+            {{ if not .Params.hideTitle }}
+            <h2 id="{{ .File.ContentBaseName }}">{{ .Title }}</h2>
+            {{ end }}
+
+            {{ if or .Params.status .Params.links .Params.github }}
+            <p class="work-meta">
+                {{ with .Params.status }}<span class="patch-chip patch-mainline">{{ . }}</span>{{ end }}
+                {{ range .Params.links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+                {{ with .Params.github }}<span class="repo-stats" data-repo="{{ . }}"></span>{{ end }}
+            </p>
+            {{ end }}
+
+            {{ $title := .Title }}
+            {{ $images := .Resources.ByType "image" }}
+            {{ $videos := .Resources.ByType "video" }}
+            {{ $media := add (len $images) (len $videos) }}
+            {{ $text := .Content }}
+
+            {{- /* text on the left, photos on the right; stacked on phones */ -}}
+            <div class="work-body{{ if and $media (strings.TrimSpace $text) }} work-split{{ end }}">
+                {{ with strings.TrimSpace $text }}
+                <div class="work-text">{{ $text }}</div>
+                {{ end }}
+
+                {{ if $media }}
+                <div class="work-media{{ if eq $media 1 }} work-media-single{{ end }}">
+                    {{ range $images }}
+                    {{ $thumb := .Fit "700x700 webp q82" }}
+                    <a href="{{ .RelPermalink }}"{{ if gt .Width .Height }} class="wide"{{ end }}>
+                        <img loading="lazy" src="{{ $thumb.RelPermalink }}"
+                            width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
+                            alt="{{ cond (eq .Title .Name) $title .Title }}">
+                    </a>
+                    {{ end }}
+                    {{ range $videos }}
+                    <video controls preload="metadata" src="{{ .RelPermalink }}"></video>
+                    {{ end }}
+                </div>
+                {{ end }}
+            </div>
+        </section>
+        {{ end }}
+        {{ end }}
+    </div>
+</article>
+
+{{ with resources.Get "js/portfolio.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{ end }}
+
+{{ end }}

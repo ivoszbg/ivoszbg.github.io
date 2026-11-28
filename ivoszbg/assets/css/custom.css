@@ -1,3 +1,107 @@
 :root {
     --main-width: 1024px; /* Override the main width */
 }
+
+/* Status tags */
+
+.patch-chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: .7em;
+    line-height: 1.6;
+    padding: 0 .5em;
+    border: 1px solid var(--code-border);
+    border-radius: 999px;
+    background: var(--code-background);
+    color: var(--content-secondary);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.patch-chip::before {
+    content: "";
+    display: inline-block;
+    width: .55em;
+    height: .55em;
+    margin-right: .45em;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.patch-mainline::before { background: #3fa45b; }
+
+/* Achievements page */
+
+.work-entry {
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--code-border);
+}
+
+.work-entry h2 {
+    font-size: var(--hx-font-size);
+    margin-bottom: .5rem;
+}
+
+.work-meta {
+    font-family: var(--font-mono);
+    font-size: small;
+    margin-top: 0;
+}
+
+.work-meta > * {
+    margin-right: .75rem;
+}
+
+.work-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+    gap: 2rem;
+    align-items: start;
+}
+
+/* a single photo doesn't need as much room as a pair */
+.work-split:has(> .work-media-single) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30%);
+}
+
+.work-text > :first-child {
+    margin-top: 0;
+}
+
+.work-media {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+}
+
+.work-media-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* landscape shots are too small side by side, give them the whole row */
+.work-split .work-media > .wide {
+    grid-column: 1 / -1;
+}
+
+/* entries that are only photos get a wider row */
+.work-body:not(.work-split) > .work-media {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.work-media img,
+.work-media video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+@media screen and (max-width: 800px) {
+    .work-split,
+    .work-split:has(> .work-media-single) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+    }
+}
