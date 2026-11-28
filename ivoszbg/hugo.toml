@@ -3,14 +3,6 @@ languageCode = 'en-us'
 title = 'Ivaylo Ivanov'
 theme = 'typo'
 
-[[module.mounts]]
-source = 'static'
-target = 'static'
-
-[[module.mounts]]
-source = 'images'
-target = 'static/images'
-
 [params]
 description = "Ivaylo's Blog"
 
@@ -22,7 +14,7 @@ hideHeader = false
 # Intro on main page, content is markdown
 homeIntroTitle = 'Hi!'
 homeIntroContent = """
-I am an 18 years old low-level developer from Bulgaria. My fields of work are platform support in upstream linux, bootloaders, reverse engineering. 
+I am a 19 years old low-level developer from Bulgaria, currently studying at MBZUAI. My fields of work are platform support in upstream linux, bootloaders, reverse engineering and exploiting secure boot.
 
 See ya at [linux-next](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/log/?qt=author&q=Ivaylo+Ivanov)!
 """
